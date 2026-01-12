@@ -22,11 +22,11 @@ export default function Home() {
               AiNutz explores AI tools, AI agents, automation, and real-world crypto experience. We turn problems into simple, working systems.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="rounded-none text-lg px-8 h-14">
-                Explore Services <ArrowRight className="ml-2 h-5 w-5" />
+              <Button asChild size="lg" className="rounded-none text-lg px-8 h-14">
+                <a href="#services">Explore Services <ArrowRight className="ml-2 h-5 w-5" /></a>
               </Button>
-              <Button size="lg" variant="outline" className="rounded-none text-lg px-8 h-14">
-                Learn More
+              <Button asChild size="lg" variant="outline" className="rounded-none text-lg px-8 h-14">
+                <a href="#about">Learn More</a>
               </Button>
             </div>
           </div>
@@ -66,8 +66,8 @@ export default function Home() {
                 Practical solutions for businesses and individuals.
               </p>
             </div>
-            <Button variant="link" className="text-primary text-lg p-0 h-auto">
-              View all services <ArrowRight className="ml-2 h-4 w-4" />
+            <Button asChild variant="link" className="text-primary text-lg p-0 h-auto">
+              <a href="#services">View all services <ArrowRight className="ml-2 h-4 w-4" /></a>
             </Button>
           </div>
 
@@ -217,8 +217,8 @@ export default function Home() {
           <p className="text-xl text-muted-foreground">
             Let's discuss how we can automate your workflow or build your next digital asset.
           </p>
-          <Button size="lg" className="rounded-none text-lg px-12 h-16 w-full md:w-auto">
-            Get in Touch
+          <Button asChild size="lg" className="rounded-none text-lg px-12 h-16 w-full md:w-auto">
+            <a href="mailto:contact@ainutz.com">Get in Touch</a>
           </Button>
         </div>
       </section>

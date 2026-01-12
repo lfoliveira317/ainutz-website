@@ -1,7 +1,47 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [location] = useLocation();
+
+  // Close mobile menu when route changes
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  const NavLinks = ({ mobile = false }) => (
+    <>
+      <a 
+        href="#services" 
+        className={`hover:text-primary transition-colors ${mobile ? 'text-lg font-medium py-2' : ''}`}
+        onClick={() => mobile && setIsOpen(false)}
+      >
+        Services
+      </a>
+      <a 
+        href="#about" 
+        className={`hover:text-primary transition-colors ${mobile ? 'text-lg font-medium py-2' : ''}`}
+        onClick={() => mobile && setIsOpen(false)}
+      >
+        About
+      </a>
+      <a 
+        href="#testimonials" 
+        className={`hover:text-primary transition-colors ${mobile ? 'text-lg font-medium py-2' : ''}`}
+        onClick={() => mobile && setIsOpen(false)}
+      >
+        Testimonials
+      </a>
+      <Button asChild variant="default" className={`rounded-none font-bold ${mobile ? 'w-full mt-4' : ''}`}>
+        <a href="#contact" onClick={() => mobile && setIsOpen(false)}>Contact Us</a>
+      </Button>
+    </>
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans">
       {/* Header */}
@@ -13,20 +53,27 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
           </Link>
           
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <Link href="/#services">
-              <a className="hover:text-primary transition-colors">Services</a>
-            </Link>
-            <Link href="/#about">
-              <a className="hover:text-primary transition-colors">About</a>
-            </Link>
-            <Link href="/#testimonials">
-              <a className="hover:text-primary transition-colors">Testimonials</a>
-            </Link>
-            <Button asChild variant="default" className="rounded-none font-bold">
-              <Link href="/#contact">Contact Us</Link>
-            </Button>
+            <NavLinks />
           </nav>
+
+          {/* Mobile Navigation */}
+          <div className="md:hidden">
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-10 w-10">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <div className="flex flex-col gap-6 mt-8">
+                  <NavLinks mobile={true} />
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 
@@ -48,10 +95,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <h4 className="font-bold mb-4 uppercase tracking-wider text-sm">Services</h4>
             <ul className="space-y-2 text-muted-foreground">
-              <li>AI Consulting</li>
-              <li>Bitcoin ATM</li>
-              <li>Refurbished PCs</li>
-              <li>Web Development</li>
+              <li><a href="#services" className="hover:text-primary transition-colors">AI Consulting</a></li>
+              <li><a href="#services" className="hover:text-primary transition-colors">Bitcoin ATM</a></li>
+              <li><a href="#services" className="hover:text-primary transition-colors">Refurbished PCs</a></li>
+              <li><a href="#services" className="hover:text-primary transition-colors">Web Development</a></li>
             </ul>
           </div>
           

@@ -183,3 +183,6 @@
     }
   }
 }
+html {
+  scroll-behavior: smooth;
+}
